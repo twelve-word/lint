@@ -5,9 +5,7 @@
 target-version = "py311"
 # breaks_every_rule.py is this repo's own fixture: it breaks every rule on purpose. check_rules.sh
 # lints it by name, which overrides the exclude. The edit hook (--force-exclude) skips it.
-# Bare names, not "**/" globs: Ruff anchors a glob to this file's folder, and the edit hook and
-# pre-commit read this file from a cache outside the project, so a glob never matched there.
-extend-exclude = ["migrations", "breaks_every_rule.py"]
+extend-exclude = ["**/migrations/**", "**/breaks_every_rule.py"]
 
 [lint]
 select = [

@@ -8,3 +8,13 @@ export async function followsEveryRule(value: unknown): Promise<boolean> {
   const items = await getItems();
   return items.length > count;
 }
+
+// Keys, props and type fields that another system defines are not names this file chose.
+export interface ChartOptions {
+  data: number[];
+  result: string;
+}
+
+export function chartOptions({ data }: { data: number[] }): ChartOptions {
+  return { data, result: process.env.NODE_ENV ?? "" };
+}

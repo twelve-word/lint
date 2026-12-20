@@ -19,7 +19,7 @@ EXPECTED_ESLINT_RULES=(
   no-warning-comments
 )
 EXPECTED_PYTHON_WARNINGS=(TW001 TW003 TW004)
-EXPECTED_ESLINT_WARNINGS=(max-lines-per-function id-denylist no-console)
+EXPECTED_ESLINT_WARNINGS=(max-lines-per-function twelveword/banned-name no-console)
 
 # max-lines and TW002 need a file over 300 lines. check_rules.sh writes one of each and removes
 # them when it exits, so no fixture has to be that long.

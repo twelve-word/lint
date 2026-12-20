@@ -3,8 +3,8 @@
 These check GUIDANCE.md Code rules that Ruff cannot check, or whose hits are often correct code,
 so they warn and never block. Ruff has no warning level, so this script reports them instead.
 Usage: python3 -I python_warnings.py FILE...
-Prints one line per warning as `path:line:col: CODE message` and exits 0. A file that does not
-parse gets no warnings: Ruff reports the syntax error.
+Prints one line per warning as `path:line:col: CODE message` and exits 0. A file that cannot be
+read or parsed gets no warnings: Ruff reports the syntax error.
 """
 
 import ast
@@ -98,12 +98,13 @@ def banned_name_warnings(path: str, tree: ast.Module) -> list[str]:
 
 
 def file_warnings(path: str) -> list[str]:
-    with open(path, encoding="utf-8") as file:
-        source = file.read()
     try:
+        # tokenize.open follows a coding cookie, as Python and Ruff do.
+        with tokenize.open(path) as file:
+            source = file.read()
         tree = ast.parse(source, filename=path)
         lines_of_code = code_lines(source, tree)
-    except (SyntaxError, tokenize.TokenError):
+    except (OSError, UnicodeDecodeError, SyntaxError, tokenize.TokenError):
         return []
     warnings = banned_name_warnings(path, tree)
     if len(lines_of_code) > MAX_FILE_LINES:
@@ -113,7 +114,7 @@ def file_warnings(path: str) -> list[str]:
         )
     for node in ast.walk(tree):
         warnings.extend(node_warnings(path, node, lines_of_code))
-    return sorted(warnings, key=lambda line: int(line.split(":")[1]))
+    return sorted(warnings, key=lambda line: int(line[len(path) + 1 :].split(":")[0]))
 
 
 if __name__ == "__main__":

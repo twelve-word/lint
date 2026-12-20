@@ -36,7 +36,7 @@ export function longFunction(count: number): number {
 
 export function bannedName(): number {
   const data = 1;
-  // id-denylist, above
+  // twelveword/banned-name, above
   return data;
 }
 
