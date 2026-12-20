@@ -1,9 +1,10 @@
 # The shared lint rules for every Twelveword project. Twelveword decided this on 2026-11-22.
-# Only rules that catch real bugs, or that check a GUIDANCE.md Code rule with no false positives. Style, size limits, type hints and import order stay with
-# each project's own formatter, type checker and config.
+# Only rules that catch real bugs, or that check a GUIDANCE.md Code rule with no false positives.
+# Style, type hints and import order stay with each project's own formatter, type checker and
+# config. Size limits and names are warnings, in python_warnings.py.
 target-version = "py311"
 # breaks_every_rule.py is this repo's own fixture: it breaks every rule on purpose. check_rules.sh
-# lints it by name, which overrides the exclude; the edit hook (--force-exclude) skips it.
+# lints it by name, which overrides the exclude. The edit hook (--force-exclude) skips it.
 extend-exclude = ["**/migrations/**", "**/breaks_every_rule.py"]
 
 [lint]
