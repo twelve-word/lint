@@ -13,5 +13,7 @@ export function breaksEveryRule(value: any): boolean {
   // ban-ts-comment, above: no description
   void fetch("/api/items");
   // no-restricted-globals: fetch outside src/api/
+  // TODO finish this
+  // no-warning-comments, above
   return unused > 0;
 }

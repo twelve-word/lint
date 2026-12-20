@@ -9,13 +9,14 @@ ts_dir="$repo_dir/fixtures/ts"
 ruff_version=$(<"$repo_dir/ruff-version")
 failures=0
 
-EXPECTED_RUFF_CODES=(B006 BLE001 S110 TRY002 ASYNC251 DTZ005 PGH004 E722)
+EXPECTED_RUFF_CODES=(B006 BLE001 S110 TRY002 ASYNC251 DTZ005 PGH004 E722 FIX002)
 EXPECTED_ESLINT_RULES=(
   @typescript-eslint/no-explicit-any
   eqeqeq
   no-empty
   @typescript-eslint/ban-ts-comment
   no-restricted-globals
+  no-warning-comments
 )
 
 ruff_codes() {
