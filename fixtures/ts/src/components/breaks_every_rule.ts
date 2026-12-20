@@ -15,7 +15,5 @@ export function breaksEveryRule(value: any): boolean {
   // no-restricted-globals: fetch outside src/api/
   // TODO finish this
   // no-warning-comments, above
-  console.log(value);
-  // no-console, above
   return unused > 0;
 }

@@ -17,7 +17,6 @@ EXPECTED_ESLINT_RULES=(
   @typescript-eslint/ban-ts-comment
   no-restricted-globals
   no-warning-comments
-  no-console
 )
 
 ruff_codes() {

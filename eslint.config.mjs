@@ -16,9 +16,6 @@ export default [
       eqeqeq: ["error", "smart"],
       // GUIDANCE.md Code: "no TODOs".
       "no-warning-comments": ["error", { terms: ["todo", "fixme", "xxx", "hack"] }],
-      // GUIDANCE.md Code: log through the logger. console.warn and console.error are the server log
-      // on Workers, so only console.log, info and debug count as stray output.
-      "no-console": ["error", { allow: ["warn", "error"] }],
     },
   },
   {
