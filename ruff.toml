@@ -1,5 +1,5 @@
 # The shared lint rules for every Twelveword project. Twelveword decided this on 2026-11-22.
-# Only rules that catch real bugs. Style, size limits, type hints and import order stay with
+# Only rules that catch real bugs, or that check a GUIDANCE.md Code rule with no false positives. Style, size limits, type hints and import order stay with
 # each project's own formatter, type checker and config.
 target-version = "py311"
 # breaks_every_rule.py is this repo's own fixture: it breaks every rule on purpose. check_rules.sh
@@ -16,6 +16,7 @@ select = [
     "ASYNC",                # blocking calls in async code
     "DTZ",                  # naive datetimes: store UTC
     "PGH004",               # a noqa names its rule
+    "FIX",                  # TODO, FIXME, XXX, HACK: GUIDANCE.md Code, "no TODOs"
 ]
 ignore = [
     "B008",  # FastAPI Depends() and Query() in argument defaults

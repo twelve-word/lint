@@ -1,5 +1,6 @@
 // The shared ESLint rules for every Twelveword project. Twelveword decided this on 2026-11-22.
-// Only rules that catch real bugs, and the one architecture rule. Style and size limits stay with
+// Only rules that catch real bugs, the one architecture rule, and GUIDANCE.md Code rules that a
+// linter checks with no false positives. Style and size limits stay with
 // each project's own config.
 // The hook loads the project's own config from ESLINT_PROJECT_CONFIG and adds these rules on top.
 const { default: projectConfig } = await import(process.env.ESLINT_PROJECT_CONFIG);
@@ -13,6 +14,11 @@ export default [
     rules: {
       "no-empty": "error",
       eqeqeq: ["error", "smart"],
+      // GUIDANCE.md Code: "no TODOs".
+      "no-warning-comments": ["error", { terms: ["todo", "fixme", "xxx", "hack"] }],
+      // GUIDANCE.md Code: log through the logger. console.warn and console.error are the server log
+      // on Workers, so only console.log, info and debug count as stray output.
+      "no-console": ["error", { allow: ["warn", "error"] }],
     },
   },
   {

@@ -8,7 +8,7 @@ This repository is public, so that CI in every project can fetch it. Put nothing
 
 ## What a rule must be
 
-- A rule catches a real bug, or enforces a decided architecture rule (such as "every backend call goes through `src/api/`"). Style, size limits, type hints and import order stay with each project's own formatter and config.
+- A rule catches a real bug, enforces a decided architecture rule (such as "every backend call goes through `src/api/`"), or checks a rule in `GUIDANCE.md` Code with no false positives (such as "no TODOs"). Before you add one, run it on a real project: a rule whose hits are mostly false positives stays out. Style, size limits, type hints and import order stay with each project's own formatter and config.
 - Each rule has a reason in a comment next to it, and points to the decision in `GUIDANCE.md` or a stack skill of `common-plugins` when one exists.
 
 ## Change a rule

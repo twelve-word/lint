@@ -37,6 +37,10 @@ def bare_noqa():
     return 1  # noqa  (PGH004)
 
 
+def unfinished():
+    return 1  # TODO finish this  (FIX002)
+
+
 def bare_except():
     try:
         return 1
