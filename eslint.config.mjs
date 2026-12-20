@@ -1,7 +1,7 @@
 // The shared ESLint rules for every Twelveword project. Twelveword decided this on 2026-11-22.
-// Only rules that catch real bugs, the one architecture rule, and GUIDANCE.md Code rules that a
-// linter checks with no false positives. Style and size limits stay with
-// each project's own config.
+// Errors: rules that catch real bugs, the one architecture rule, and GUIDANCE.md Code rules that a
+// linter checks with no false positives. Warnings: GUIDANCE.md Code rules whose hits are often
+// correct code. Style stays with each project's own config.
 // The hook loads the project's own config from ESLINT_PROJECT_CONFIG and adds these rules on top.
 const { default: projectConfig } = await import(process.env.ESLINT_PROJECT_CONFIG);
 
@@ -16,6 +16,20 @@ export default [
       eqeqeq: ["error", "smart"],
       // GUIDANCE.md Code: "no TODOs".
       "no-warning-comments": ["error", { terms: ["todo", "fixme", "xxx", "hack"] }],
+    },
+  },
+  {
+    // Warnings: GUIDANCE.md Code rules whose hits are often correct code. They never block: the
+    // edit hook shows them to Claude, and pre-commit runs with --quiet. python_warnings.py checks
+    // the same rules in Python.
+    rules: {
+      "max-lines-per-function": ["warn", { max: 30, skipBlankLines: true, skipComments: true }],
+      "max-lines": ["warn", { max: 300, skipBlankLines: true, skipComments: true }],
+      // "process" is left out: the rule also flags the Node global in process.env.
+      "id-denylist": ["warn", "data", "info", "result", "handle", "tmp", "x"],
+      // console.warn and console.error are the server log on Workers. CLI scripts print with
+      // console.log on purpose, so this one stays a warning.
+      "no-console": ["warn", { allow: ["warn", "error"] }],
     },
   },
   {

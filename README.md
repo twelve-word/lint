@@ -1,12 +1,13 @@
 # Twelveword shared lint rules
 
-The lint rules every Twelveword project runs. They catch real bugs only: style, size limits and import order stay with each project's own formatter and config.
+The lint rules every Twelveword project runs. Errors catch real bugs and break a decided rule. Warnings flag size limits, banned names and stray output, and never block. Style and import order stay with each project's own formatter and config.
 
 | File | Holds |
 |---|---|
 | `ruff.toml` | The Python rules (Ruff) |
 | `ruff-version` | The one Ruff version that runs them |
-| `eslint.config.mjs` | The TypeScript and JavaScript rules, added on top of the project's own ESLint config |
+| `eslint.config.mjs` | The TypeScript and JavaScript rules and warnings, added on top of the project's own ESLint config |
+| `python_warnings.py` | The Python warnings, which Ruff cannot report without blocking |
 | `.pre-commit-hooks.yaml` | The pre-commit hooks `twelveword-lint-python` and `twelveword-lint-ts-js` |
 
 This repository is public so that CI can fetch it. It holds no project code and no secrets.
